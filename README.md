@@ -1,9 +1,7 @@
-# Nodes 2D: demo do Guará Programador
+# Nodes 2D demo
 
 Uma fase curta de plataforma feita na **Godot 4.7** para o vídeo
-**"Os principais nodes para você criar o seu jogo 2D"** do canal
-**Guará Programador**.
-Cada objeto da fase mostra um node que o vídeo explica.
+**"Os principais nodes para você criar o seu jogo 2D"**
 
 ![Gameplay](docs/screenshots/gameplay.gif)
 
