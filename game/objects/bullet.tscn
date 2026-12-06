@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/objects/bullet.gd" id="1_iybwx"]
+[ext_resource type="Texture2D" path="res://assets/kenney/platformer/Sprites/Tiles/Default/fireball.png" id="2_cgnql"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8xajg"]
+radius = 14.0
+
+[node name="Bala" type="Area2D" unique_id=1675230282]
+collision_layer = 0
+script = ExtResource("1_iybwx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1871342893]
+texture = ExtResource("2_cgnql")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1434893910]
+shape = SubResource("CircleShape2D_8xajg")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=568302189]
+unique_name_in_owner = true
+rect = Rect2(-16, -16, 32, 32)

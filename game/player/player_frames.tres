@@ -1,0 +1,36 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/kenney/platformer/Sprites/Characters/Default/character_beige_walk_a.png" id="1_gf48w"]
+[ext_resource type="Texture2D" path="res://assets/kenney/platformer/Sprites/Characters/Default/character_beige_walk_b.png" id="2_ohhym"]
+[ext_resource type="Texture2D" path="res://assets/kenney/platformer/Sprites/Characters/Default/character_beige_idle.png" id="3_uadil"]
+[ext_resource type="Texture2D" path="res://assets/kenney/platformer/Sprites/Characters/Default/character_beige_jump.png" id="4_ou2hq"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_gf48w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ohhym")
+}],
+"loop": 1,
+"name": &"correndo",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_uadil")
+}],
+"loop": 1,
+"name": &"parado",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ou2hq")
+}],
+"loop": 1,
+"name": &"pulando",
+"speed": 8.0
+}]

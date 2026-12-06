@@ -1,0 +1,187 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://game/level/level.gd" id="1_khasx"]
+[ext_resource type="Texture2D" path="res://assets/kenney/platformer/Sprites/Backgrounds/Default/background_clouds.png" id="2_j0my2"]
+[ext_resource type="Texture2D" path="res://assets/kenney/platformer/Sprites/Backgrounds/Default/background_solid_sky.png" id="3_vpory"]
+[ext_resource type="Texture2D" path="res://assets/kenney/platformer/Sprites/Backgrounds/Default/background_color_hills.png" id="4_idsm0"]
+[ext_resource type="TileSet" path="res://game/level/tileset.tres" id="5_lro0m"]
+[ext_resource type="PackedScene" path="res://game/objects/spikes.tscn" id="6_bracf"]
+[ext_resource type="Script" path="res://game/objects/spikes.gd" id="7_ctju4"]
+[ext_resource type="PackedScene" path="res://game/objects/coin.tscn" id="8_mtyip"]
+[ext_resource type="Script" path="res://game/objects/coin.gd" id="9_n4q6e"]
+[ext_resource type="PackedScene" path="res://game/objects/crate.tscn" id="10_i22vq"]
+[ext_resource type="Script" path="res://game/objects/crate.gd" id="11_6431b"]
+[ext_resource type="PackedScene" path="res://game/objects/enemy.tscn" id="12_57axx"]
+[ext_resource type="Script" path="res://game/objects/enemy.gd" id="13_id6s7"]
+[ext_resource type="PackedScene" path="res://game/objects/moving_platform.tscn" id="14_0kuw0"]
+[ext_resource type="PackedScene" path="res://game/player/player.tscn" id="15_q1kcy"]
+[ext_resource type="Script" path="res://game/player/player.gd" id="16_wrsb1"]
+[ext_resource type="PackedScene" path="res://game/objects/bullet.tscn" id="17_voi8x"]
+[ext_resource type="FontFile" path="res://assets/kenney/ui/Font/Kenney Future.ttf" id="18_6hona"]
+[ext_resource type="Texture2D" path="res://assets/kenney/platformer/Sprites/Tiles/Default/bush.png" id="19_ahtk5"]
+[ext_resource type="PackedScene" path="res://game/ui/hud.tscn" id="20_7asm2"]
+[ext_resource type="Script" path="res://game/ui/hud.gd" id="21_2nahh"]
+
+[node name="Fase" type="Node2D" unique_id=447304078]
+script = ExtResource("1_khasx")
+
+[node name="Montanhas" type="Parallax2D" parent="." unique_id=1788058390]
+scroll_scale = Vector2(0.3, 1)
+
+[node name="clouds" type="Sprite2D" parent="Montanhas" unique_id=279699649]
+texture_repeat = 2
+position = Vector2(0, 85.75)
+scale = Vector2(2.125, 2.125)
+texture = ExtResource("2_j0my2")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2048, 256)
+
+[node name="solid_sky" type="Sprite2D" parent="Montanhas" unique_id=968848513]
+texture_repeat = 2
+position = Vector2(0, -438.25)
+scale = Vector2(2.125, 2.125)
+texture = ExtResource("3_vpory")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2048, 256)
+
+[node name="color_hills" type="Sprite2D" parent="Montanhas" unique_id=323976290]
+texture_repeat = 2
+position = Vector2(0, 625.75)
+scale = Vector2(2.125, 2.125)
+texture = ExtResource("4_idsm0")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 110, 2048, 146)
+
+[node name="Fundo" type="TileMapLayer" parent="." unique_id=1774518434]
+tile_map_data = PackedByteArray("AAACAA0AAAAQAAYAAAAFAA0AAAANAAEAAAAGAA0AAAAJAAIAAAAHAA0AAAAJAAIAAAAhAA0AAAANAAEAAAAoAA0AAAAJAAYAAAAsAA0AAAAHAAYAAAA6AA0AAAAOAAIAAAA8AAwAAAAGAAIAAAA8AA0AAAAFAAIAAAA=")
+tile_set = ExtResource("5_lro0m")
+collision_enabled = false
+
+[node name="Chao" type="TileMapLayer" parent="." unique_id=1658785975]
+tile_map_data = PackedByteArray("AAABAA4AAAALAAkAAAABAA8AAAAIAAkAAAABABAAAAAIAAkAAAACAA4AAAALAAkAAAACAA8AAAAIAAkAAAACABAAAAAIAAkAAAADAA4AAAALAAkAAAADAA8AAAAIAAkAAAADABAAAAAIAAkAAAAEAA4AAAALAAkAAAAEAA8AAAAIAAkAAAAEABAAAAAIAAkAAAAFAA4AAAALAAkAAAAFAA8AAAAIAAkAAAAFABAAAAAIAAkAAAAGAA4AAAALAAkAAAAGAA8AAAAIAAkAAAAGABAAAAAIAAkAAAAHAA4AAAALAAkAAAAHAA8AAAAIAAkAAAAHABAAAAAIAAkAAAAIAA4AAAALAAkAAAAIAA8AAAAIAAkAAAAIABAAAAAIAAkAAAAJAA4AAAALAAkAAAAJAA8AAAAIAAkAAAAJABAAAAAIAAkAAAAKAA4AAAALAAkAAAAKAA8AAAAIAAkAAAAKABAAAAAIAAkAAAALAA4AAAALAAkAAAALAA8AAAAIAAkAAAALABAAAAAIAAkAAAAMAA4AAAALAAkAAAAMAA8AAAAIAAkAAAAMABAAAAAIAAkAAAANAA4AAAALAAkAAAANAA8AAAAIAAkAAAANABAAAAAIAAkAAAAOAA4AAAALAAkAAAAOAA8AAAAIAAkAAAAOABAAAAAIAAkAAAAPAA4AAAALAAkAAAAPAA8AAAAIAAkAAAAPABAAAAAIAAkAAAAQAA4AAAALAAkAAAAQAA8AAAAIAAkAAAAQABAAAAAIAAkAAAARAA4AAAALAAkAAAARAA8AAAAIAAkAAAARABAAAAAIAAkAAAASAA4AAAALAAkAAAASAA8AAAAIAAkAAAASABAAAAAIAAkAAAATAA4AAAALAAkAAAATAA8AAAAIAAkAAAATABAAAAAIAAkAAAAUAA4AAAALAAkAAAAUAA8AAAAIAAkAAAAUABAAAAAIAAkAAAAVAA4AAAALAAkAAAAVAA8AAAAIAAkAAAAVABAAAAAIAAkAAAAWAA4AAAALAAkAAAAWAA8AAAAIAAkAAAAWABAAAAAIAAkAAAAXAA4AAAALAAkAAAAXAA8AAAAIAAkAAAAXABAAAAAIAAkAAAAYAA4AAAALAAkAAAAYAA8AAAAIAAkAAAAYABAAAAAIAAkAAAAZAA4AAAALAAkAAAAZAA8AAAAIAAkAAAAZABAAAAAIAAkAAAAaAA4AAAALAAkAAAAaAA8AAAAIAAkAAAAaABAAAAAIAAkAAAAbAA4AAAALAAkAAAAbAA8AAAAIAAkAAAAbABAAAAAIAAkAAAAcAA4AAAALAAkAAAAcAA8AAAAIAAkAAAAcABAAAAAIAAkAAAAdAA4AAAALAAkAAAAdAA8AAAAIAAkAAAAdABAAAAAIAAkAAAAeAA4AAAALAAkAAAAeAA8AAAAIAAkAAAAeABAAAAAIAAkAAAAfAA4AAAALAAkAAAAfAA8AAAAIAAkAAAAfABAAAAAIAAkAAAAgAA4AAAALAAkAAAAgAA8AAAAIAAkAAAAgABAAAAAIAAkAAAAhAA4AAAALAAkAAAAhAA8AAAAIAAkAAAAhABAAAAAIAAkAAAAiAA4AAAALAAkAAAAiAA8AAAAIAAkAAAAiABAAAAAIAAkAAAAjAA4AAAALAAkAAAAjAA8AAAAIAAkAAAAjABAAAAAIAAkAAAAkAA4AAAAIAAkAAAAkAA8AAAAIAAkAAAAkABAAAAAIAAkAAAAlAA4AAAAIAAkAAAAlAA8AAAAIAAkAAAAlABAAAAAIAAkAAAAmAA4AAAALAAkAAAAmAA8AAAAIAAkAAAAmABAAAAAIAAkAAAAnAA4AAAALAAkAAAAnAA8AAAAIAAkAAAAnABAAAAAIAAkAAAAoAA4AAAALAAkAAAAoAA8AAAAIAAkAAAAoABAAAAAIAAkAAAApAA4AAAALAAkAAAApAA8AAAAIAAkAAAApABAAAAAIAAkAAAAqAA4AAAALAAkAAAAqAA8AAAAIAAkAAAAqABAAAAAIAAkAAAArAA4AAAALAAkAAAArAA8AAAAIAAkAAAArABAAAAAIAAkAAAAsAA4AAAALAAkAAAAsAA8AAAAIAAkAAAAsABAAAAAIAAkAAAAtAA4AAAALAAkAAAAtAA8AAAAIAAkAAAAtABAAAAAIAAkAAAAuAA4AAAALAAkAAAAuAA8AAAAIAAkAAAAuABAAAAAIAAkAAAAvAA4AAAALAAkAAAAvAA8AAAAIAAkAAAAvABAAAAAIAAkAAAAwAA4AAAALAAkAAAAwAA8AAAAIAAkAAAAwABAAAAAIAAkAAAAxAA4AAAALAAkAAAAxAA8AAAAIAAkAAAAxABAAAAAIAAkAAAAyAA4AAAALAAkAAAAyAA8AAAAIAAkAAAAyABAAAAAIAAkAAAAzAA4AAAALAAkAAAAzAA8AAAAIAAkAAAAzABAAAAAIAAkAAAA0AA4AAAALAAkAAAA0AA8AAAAIAAkAAAA0ABAAAAAIAAkAAAA1AA4AAAALAAkAAAA1AA8AAAAIAAkAAAA1ABAAAAAIAAkAAAA2AA4AAAALAAkAAAA2AA8AAAAIAAkAAAA2ABAAAAAIAAkAAAA3AA4AAAALAAkAAAA3AA8AAAAIAAkAAAA3ABAAAAAIAAkAAAA4AA4AAAALAAkAAAA4AA8AAAAIAAkAAAA4ABAAAAAIAAkAAAA5AA4AAAALAAkAAAA5AA8AAAAIAAkAAAA5ABAAAAAIAAkAAAA6AA4AAAALAAkAAAA6AA8AAAAIAAkAAAA6ABAAAAAIAAkAAAA7AA4AAAALAAkAAAA7AA8AAAAIAAkAAAA7ABAAAAAIAAkAAAA8AA4AAAALAAkAAAA8AA8AAAAIAAkAAAA8ABAAAAAIAAkAAAA9AA4AAAALAAkAAAA9AA8AAAAIAAkAAAA9ABAAAAAIAAkAAAA+AA4AAAALAAkAAAA+AA8AAAAIAAkAAAA+ABAAAAAIAAkAAAAAAAgAAAALAAkAAAAAAAkAAAAIAAkAAAAAAAoAAAAIAAkAAAAAAAsAAAAIAAkAAAAAAAwAAAAIAAkAAAAAAA0AAAAIAAkAAAAAAA4AAAAIAAkAAAAAAA8AAAAIAAkAAAAAABAAAAAIAAkAAAA/AAgAAAALAAkAAAA/AAkAAAAIAAkAAAA/AAoAAAAIAAkAAAA/AAsAAAAIAAkAAAA/AAwAAAAIAAkAAAA/AA0AAAAIAAkAAAA/AA4AAAAIAAkAAAA/AA8AAAAIAAkAAAA/ABAAAAAIAAkAAAAYAAoAAAABAAoAAAAZAAoAAAACAAoAAAAaAAoAAAACAAoAAAAbAAoAAAACAAoAAAAcAAoAAAACAAoAAAAdAAoAAAACAAoAAAAeAAoAAAACAAoAAAAfAAoAAAAFAAoAAAAkAAwAAAAMAAkAAAAlAAwAAAANAAkAAAAkAA0AAAAJAAkAAAAlAA0AAAAKAAkAAAA=")
+tile_set = ExtResource("5_lro0m")
+
+[node name="Nascimento" type="Marker2D" parent="." unique_id=1601519281]
+unique_name_in_owner = true
+position = Vector2(224, 896)
+
+[node name="Espinhos1" type="Area2D" parent="." unique_id=167237614 instance=ExtResource("6_bracf")]
+position = Vector2(992, 896)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_ctju4")
+
+[node name="Espinhos2" type="Area2D" parent="." unique_id=104211045 instance=ExtResource("6_bracf")]
+position = Vector2(1056, 896)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_ctju4")
+
+[node name="Moeda1" type="Area2D" parent="." unique_id=57557771 instance=ExtResource("8_mtyip")]
+position = Vector2(544, 816)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("9_n4q6e")
+
+[node name="Moeda2" type="Area2D" parent="." unique_id=495126260 instance=ExtResource("8_mtyip")]
+position = Vector2(672, 816)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("9_n4q6e")
+
+[node name="Moeda3" type="Area2D" parent="." unique_id=1504661767 instance=ExtResource("8_mtyip")]
+position = Vector2(800, 816)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("9_n4q6e")
+
+[node name="Moeda4" type="Area2D" parent="." unique_id=984372099 instance=ExtResource("8_mtyip")]
+position = Vector2(1696, 560)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("9_n4q6e")
+
+[node name="Moeda5" type="Area2D" parent="." unique_id=621471222 instance=ExtResource("8_mtyip")]
+position = Vector2(1888, 560)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("9_n4q6e")
+
+[node name="Moeda6" type="Area2D" parent="." unique_id=1898314022 instance=ExtResource("8_mtyip")]
+position = Vector2(2656, 816)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("9_n4q6e")
+
+[node name="Moeda7" type="Area2D" parent="." unique_id=574387088 instance=ExtResource("8_mtyip")]
+position = Vector2(2720, 816)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("9_n4q6e")
+
+[node name="Moeda8" type="Area2D" parent="." unique_id=337599763 instance=ExtResource("8_mtyip")]
+position = Vector2(2784, 816)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("9_n4q6e")
+
+[node name="Caixa" type="RigidBody2D" parent="." unique_id=800041095 instance=ExtResource("10_i22vq")]
+position = Vector2(1312, 576)
+script = ExtResource("11_6431b")
+
+[node name="Inimigo" type="CharacterBody2D" parent="." unique_id=2087633577 instance=ExtResource("12_57axx")]
+position = Vector2(1792, 640)
+collision_layer = 4
+script = ExtResource("13_id6s7")
+
+[node name="PlataformaMovel" type="Node2D" parent="." unique_id=1557634987 instance=ExtResource("14_0kuw0")]
+position = Vector2(3072, 608)
+
+[node name="Personagem" type="CharacterBody2D" parent="." unique_id=176900901 instance=ExtResource("15_q1kcy")]
+unique_name_in_owner = true
+position = Vector2(224, 896)
+collision_layer = 2
+script = ExtResource("16_wrsb1")
+bullet_scene = ExtResource("17_voi8x")
+
+[node name="PlacarNoMundo" type="Label" parent="." unique_id=1522872985]
+unique_name_in_owner = true
+visible = false
+offset_left = 640.0
+offset_top = 704.0
+offset_right = 640.0
+offset_bottom = 704.0
+theme_override_fonts/font = ExtResource("18_6hona")
+theme_override_font_sizes/font_size = 48
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+text = "Moedas: 0"
+
+[node name="Frente" type="Parallax2D" parent="." unique_id=815311248]
+z_index = 10
+scroll_scale = Vector2(1.4, 1)
+repeat_size = Vector2(1400, 0)
+repeat_times = 6
+
+[node name="Arbusto1" type="Sprite2D" parent="Frente" unique_id=2011916187]
+position = Vector2(200, 1046)
+scale = Vector2(3, 3)
+texture = ExtResource("19_ahtk5")
+
+[node name="Arbusto2" type="Sprite2D" parent="Frente" unique_id=594837772]
+position = Vector2(660, 1046)
+scale = Vector2(3, 3)
+texture = ExtResource("19_ahtk5")
+
+[node name="Arbusto3" type="Sprite2D" parent="Frente" unique_id=604594376]
+position = Vector2(1120, 1046)
+scale = Vector2(3, 3)
+texture = ExtResource("19_ahtk5")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=152226241 instance=ExtResource("20_7asm2")]
+unique_name_in_owner = true
+process_mode = 3
+script = ExtResource("21_2nahh")

@@ -1,0 +1,197 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/ui/hud.gd" id="1_s5jop"]
+[ext_resource type="Texture2D" path="res://assets/kenney/ui/PNG/Yellow/Default/button_rectangle_depth_gradient.png" id="2_sw25f"]
+[ext_resource type="Texture2D" path="res://assets/kenney/ui/PNG/Yellow/Default/button_rectangle_depth_flat.png" id="3_jdyb7"]
+[ext_resource type="Texture2D" path="res://assets/kenney/ui/PNG/Yellow/Default/button_rectangle_flat.png" id="4_1rbkp"]
+[ext_resource type="FontFile" path="res://assets/kenney/ui/Font/Kenney Future.ttf" id="5_ims0b"]
+[ext_resource type="Texture2D" path="res://assets/kenney/platformer/Sprites/Tiles/Default/hud_coin.png" id="6_6chb5"]
+[ext_resource type="Texture2D" path="res://assets/kenney/platformer/Sprites/Tiles/Default/hud_heart.png" id="7_r86qf"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t4nwf"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+texture = ExtResource("2_sw25f")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bkoau"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+texture = ExtResource("2_sw25f")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3lfan"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+texture = ExtResource("3_jdyb7")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4h2ts"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+texture = ExtResource("4_1rbkp")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6nsib"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.9647059, 0.9254902, 0.8235294, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n8q1v"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.16862746, 0.16862746, 0.22745098, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kjfew"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.8980392, 0.28235295, 0.3019608, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="Theme" id="Theme_fsngh"]
+default_font = ExtResource("5_ims0b")
+default_font_size = 40
+Button/colors/font_color = Color(0.23137255, 0.16470589, 0.07058824, 1)
+Button/colors/font_focus_color = Color(0.23137255, 0.16470589, 0.07058824, 1)
+Button/colors/font_hover_color = Color(0.23137255, 0.16470589, 0.07058824, 1)
+Button/colors/font_pressed_color = Color(0.23137255, 0.16470589, 0.07058824, 1)
+Button/styles/focus = SubResource("StyleBoxTexture_t4nwf")
+Button/styles/hover = SubResource("StyleBoxTexture_bkoau")
+Button/styles/normal = SubResource("StyleBoxTexture_3lfan")
+Button/styles/pressed = SubResource("StyleBoxTexture_4h2ts")
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 10
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_6nsib")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_n8q1v")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_kjfew")
+
+[sub_resource type="SystemFont" id="SystemFont_76srm"]
+font_names = PackedStringArray("Arial Rounded MT Bold", "Arial")
+font_weight = 800
+
+[node name="HUD" type="CanvasLayer" unique_id=152226241]
+process_mode = 3
+script = ExtResource("1_s5jop")
+
+[node name="Tela" type="Control" parent="." unique_id=767447737]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = SubResource("Theme_fsngh")
+
+[node name="Barra" type="HBoxContainer" parent="Tela" unique_id=769022360]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 36.0
+offset_right = 48.0
+offset_bottom = 36.0
+theme_override_constants/separation = 16
+
+[node name="IconeMoeda" type="TextureRect" parent="Tela/Barra" unique_id=196039343]
+layout_mode = 2
+texture = ExtResource("6_6chb5")
+
+[node name="Moedas" type="Label" parent="Tela/Barra" unique_id=157643589]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_76srm")
+theme_override_font_sizes/font_size = 52
+text = "0"
+
+[node name="IconeVida" type="TextureRect" parent="Tela/Barra" unique_id=1320552369]
+layout_mode = 2
+texture = ExtResource("7_r86qf")
+
+[node name="Vida" type="ProgressBar" parent="Tela/Barra" unique_id=1485874878]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 40)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 3.0
+value = 3.0
+show_percentage = false
+
+[node name="MenuPausa" type="Control" parent="Tela" unique_id=666566842]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Sombra" type="ColorRect" parent="Tela/MenuPausa" unique_id=1430937991]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.5)
+
+[node name="Centro" type="CenterContainer" parent="Tela/MenuPausa" unique_id=1643949669]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Painel" type="PanelContainer" parent="Tela/MenuPausa/Centro" unique_id=1966336231]
+layout_mode = 2
+
+[node name="Coluna" type="VBoxContainer" parent="Tela/MenuPausa/Centro/Painel" unique_id=957000443]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Titulo" type="Label" parent="Tela/MenuPausa/Centro/Painel/Coluna" unique_id=1129514921]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+theme_override_colors/font_color = Color(0.23137255, 0.16470589, 0.07058824, 1)
+theme_override_constants/outline_size = 0
+text = "Pausado"
+horizontal_alignment = 1
+
+[node name="Continuar" type="Button" parent="Tela/MenuPausa/Centro/Painel/Coluna" unique_id=1169275040]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 96)
+layout_mode = 2
+text = "Continuar"
+
+[node name="Sair" type="Button" parent="Tela/MenuPausa/Centro/Painel/Coluna" unique_id=791845155]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 96)
+layout_mode = 2
+text = "Sair"

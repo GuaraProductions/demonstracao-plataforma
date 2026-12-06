@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/kenney/platformer/Sprites/Characters/Default/character_beige_idle.png" id="1_v4dkl"]
+
+[node name="Personagem" type="CharacterBody2D" unique_id=2016585661]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=375321493]
+position = Vector2(0, -64)
+texture = ExtResource("1_v4dkl")

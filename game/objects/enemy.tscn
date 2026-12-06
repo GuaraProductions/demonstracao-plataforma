@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/objects/enemy.gd" id="1_5qgu5"]
+[ext_resource type="Texture2D" path="res://assets/kenney/platformer/Sprites/Enemies/Default/slime_normal_walk_a.png" id="2_difa6"]
+[ext_resource type="Texture2D" path="res://assets/kenney/platformer/Sprites/Enemies/Default/slime_normal_walk_b.png" id="3_hopc1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_03u33"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_difa6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hopc1")
+}],
+"loop": 1,
+"name": &"andando",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4pf1d"]
+size = Vector2(52, 40)
+
+[node name="Inimigo" type="CharacterBody2D" unique_id=2087633577]
+collision_layer = 4
+script = ExtResource("1_5qgu5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1883891338]
+unique_name_in_owner = true
+position = Vector2(0, -32)
+sprite_frames = SubResource("SpriteFrames_03u33")
+animation = &"andando"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=932480172]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_4pf1d")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1267775582]
+unique_name_in_owner = true
+position = Vector2(-30, -8)
+target_position = Vector2(0, 40)

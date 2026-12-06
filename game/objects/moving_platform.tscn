@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/kenney/platformer/Sprites/Tiles/Default/terrain_grass_horizontal_left.png" id="1_jwgs6"]
+[ext_resource type="Texture2D" path="res://assets/kenney/platformer/Sprites/Tiles/Default/terrain_grass_horizontal_middle.png" id="2_q4b14"]
+[ext_resource type="Texture2D" path="res://assets/kenney/platformer/Sprites/Tiles/Default/terrain_grass_horizontal_right.png" id="3_bqrad"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xafbk"]
+size = Vector2(192, 64)
+
+[sub_resource type="Animation" id="Animation_nqo2y"]
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Plataforma:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(384, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i8tkd"]
+_data = {
+&"ir_e_voltar": SubResource("Animation_nqo2y")
+}
+
+[node name="PlataformaMovel" type="Node2D" unique_id=1557634987]
+
+[node name="Plataforma" type="AnimatableBody2D" parent="." unique_id=1600791786]
+
+[node name="Esquerda" type="Sprite2D" parent="Plataforma" unique_id=1786777464]
+position = Vector2(-64, 0)
+texture = ExtResource("1_jwgs6")
+
+[node name="Meio" type="Sprite2D" parent="Plataforma" unique_id=237381319]
+texture = ExtResource("2_q4b14")
+
+[node name="Direita" type="Sprite2D" parent="Plataforma" unique_id=1217585492]
+position = Vector2(64, 0)
+texture = ExtResource("3_bqrad")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plataforma" unique_id=897746977]
+shape = SubResource("RectangleShape2D_xafbk")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1591353722]
+libraries/ = SubResource("AnimationLibrary_i8tkd")
+autoplay = &"ir_e_voltar"

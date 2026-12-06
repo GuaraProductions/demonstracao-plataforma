@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/objects/spikes.gd" id="1_6no2j"]
+[ext_resource type="Texture2D" path="res://assets/kenney/platformer/Sprites/Tiles/Default/spikes.png" id="2_tredi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gbuh7"]
+size = Vector2(56, 26)
+
+[node name="Espinhos" type="Area2D" unique_id=167237614]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_6no2j")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=101090827]
+position = Vector2(0, -32)
+texture = ExtResource("2_tredi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1269233358]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_gbuh7")

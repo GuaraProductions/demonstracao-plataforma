@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/objects/coin.gd" id="1_bfr8p"]
+[ext_resource type="Texture2D" path="res://game/objects/coin_sheet.png" id="2_r6je4"]
+[ext_resource type="AudioStream" path="res://assets/kenney/platformer/Sounds/sfx_coin.ogg" id="3_ihqf2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kgppk"]
+radius = 20.0
+
+[sub_resource type="Animation" id="Animation_n8dhf"]
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.1, 1.1), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hx47y"]
+_data = {
+&"girar": SubResource("Animation_n8dhf")
+}
+
+[node name="Moeda" type="Area2D" unique_id=57557771]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_bfr8p")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1759844843]
+unique_name_in_owner = true
+texture = ExtResource("2_r6je4")
+hframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=258242297]
+shape = SubResource("CircleShape2D_kgppk")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1807723042]
+unique_name_in_owner = true
+stream = ExtResource("3_ihqf2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1835238270]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_hx47y")
