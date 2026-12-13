@@ -14,7 +14,7 @@ const JUMP := &"jump"
 const SHOOT := &"shoot"
 
 ## Every clip: duration (s), setup (called before the level enters the tree)
-## and timeline steps [time, op, action]. op is "press", "release" or "tap".
+## and timeline steps [time, op, action]. op is "press", "release", "tap" or "pause" (opens the pause menu).
 var _clips: Dictionary = {
 	"corre-pula-moeda": {
 		"duration": 3.8, "player_x": 224.0,
@@ -67,6 +67,19 @@ var _clips: Dictionary = {
 		"enemy": Vector2(1800, 10 * TILE),
 		"steps": [],
 	},
+	"so-corre": {
+		"duration": 3.4, "player_x": 2460.0, "player_zoom": 1.6,
+		"steps": [[0.2, "press", RIGHT], [3.4, "release", RIGHT]],
+	},
+	"so-pula": {
+		"duration": 3.4, "player_x": 3500.0, "camera": Vector2(3400, 640), "zoom": 1.4,
+		"steps": [[0.3, "tap", JUMP], [1.4, "tap", JUMP], [2.5, "tap", JUMP]],
+	},
+	"fase-inteira": {
+		"duration": 11.5, "player_x": 1600.0,
+		"steps": [[0.2, "press", RIGHT], [1.82, "tap", JUMP], [3.12, "tap", JUMP],
+			[4.62, "tap", JUMP], [5.6, "release", RIGHT], [5.9, "pause", &""]],
+	},
 	"bala": {
 		"duration": 3.0, "player_x": 2560.0, "enemy": Vector2(3250, GROUND_Y),
 		"steps": [[0.3, "tap", JUMP], [0.75, "tap", SHOOT]],
@@ -86,7 +99,10 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	_clip = _clips[name]
+	# The director keeps its timeline while the game is paused; the level pauses as usual.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	var level := LEVEL_SCENE.instantiate()
+	level.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_setup(level)
 	add_child(level)
 	_after_ready(level)
@@ -106,6 +122,11 @@ func _physics_process(delta: float) -> void:
 				Input.action_press(step[2])
 			"release":
 				Input.action_release(step[2])
+			"pause":
+				var event := InputEventAction.new()
+				event.action = &"pause"
+				event.pressed = true
+				Input.parse_input_event(event)
 			"tap":
 				Input.action_press(step[2])
 				_release_at[step[2]] = _time + 0.1
@@ -138,6 +159,9 @@ func _setup(level: Node) -> void:
 	if _clip.has("enemy"):
 		(level.get_node("Inimigo") as Node2D).position = _clip.enemy
 	var camera: Camera2D = level.get_node("Personagem/Camera2D")
+	if _clip.has("player_zoom"):
+		var pz: float = _clip.player_zoom
+		camera.zoom = Vector2(pz, pz)
 	if _clip.has("smoothing"):
 		camera.position_smoothing_enabled = _clip.smoothing
 		camera.position_smoothing_speed = 3.0
