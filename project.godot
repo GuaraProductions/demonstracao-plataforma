@@ -13,6 +13,7 @@ config_version=5
 config/name="Nodes 2D (demo Guará)"
 run/main_scene="res://game/level/level.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
+config/icon="res://icon.png"
 
 [display]
 
